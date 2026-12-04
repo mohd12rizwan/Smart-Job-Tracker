@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Job Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="title">🚀 Smart Job Application Tracker</h1>
+
+<p><a href="/logout">Log out</a></p>
+
+<div class="dashboard">
+
+    <div class="card">
+        <h2>{{ total_jobs }}</h2>
+        <p>Total Applications</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ applied }}</h2>
+        <p>Applied</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ interview }}</h2>
+        <p>Interviews</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ offers }}</h2>
+        <p>Offers</p>
+    </div>
+
+</div>
+
+<div class="search-box">
+
+<form method="GET">
+    <input type="text" name="search" placeholder="Search Company">
+
+    <button class="btn btn-add">
+        Search
+    </button>
+</form>
+
+</div>
+
+<a href="/">
+    <button>Show All Jobs</button>
+</a>
+
+<br>
+
+<a href="/add-job">
+    <button class="btn btn-add">
+        + Add Job
+    </button>
+</a>
+
+{% for job in jobs %}
+
+<div class="job-card">
+
+    <h3>{{ job.company_name }}</h3>
+
+    <p><b>Role:</b> {{ job.job_role }}</p>
+
+    <p><b>Date:</b> {{ job.apply_date }}</p>
+
+    <p><b>Status:</b> {{ job.status }}</p>
+
+    <div class="actions">
+
+        <a href="/edit/{{ job.id }}">
+            <button class="btn btn-edit">
+                Edit
+            </button>
+        </a>
+
+        <a href="/delete/{{ job.id }}">
+            <button class="btn btn-delete">
+                Delete
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

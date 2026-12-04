@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Job</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Edit Job</h1>
+
+<form method="POST">
+
+    <input type="text" name="company" value="{{ job.company_name }}">
+    <br><br>
+
+    <input type="text" name="role" value="{{ job.job_role }}">
+    <br><br>
+
+    <input type="date" name="apply_date" value="{{ job.apply_date }}">
+    <br><br>
+
+    <input type="text" name="status" value="{{ job.status }}">
+    <br><br>
+
+    <button type="submit">Update Job</button>
+
+</form>
+
+</body>
+</html>
